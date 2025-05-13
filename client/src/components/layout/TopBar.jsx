@@ -2,8 +2,7 @@ import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useLocation } from "wouter";
 import { clearUser } from "../../store/authSlice";
-import { auth } from "../../lib/firebase";
-import { signOut } from "firebase/auth";
+import { signOut } from "../../lib/firebase";
 import { useToast } from "@/hooks/use-toast";
 
 const TopBar = () => {
@@ -19,7 +18,7 @@ const TopBar = () => {
   
   const handleLogout = async () => {
     try {
-      await signOut(auth);
+      await signOut();
       dispatch(clearUser());
       setLocation('/auth');
       toast({
